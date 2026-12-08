@@ -1,0 +1,150 @@
+/* Couleurs de Breloque, reprises de la page de documentation de l'API. */
+:root {
+  --marque: #8a5a44;
+  --marque-clair: #f4ece8;
+  --texte: #2b2523;
+  --gris: #6f6764;
+  --bordure: #e3dcd8;
+  --fond: #faf8f7;
+  --rouge: #b3261e;
+  --rouge-clair: #fbe9e7;
+  --orange-clair: #fff4e0;
+  --vert: #2e7d32;
+  --vert-clair: #e8f5e9;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+h2 { margin: 2rem 0 0.75rem; font-size: 1.2rem; }
+
+/* ---------- Boutons et champs ---------- */
+
+button {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--marque);
+  border-radius: 6px;
+  background: var(--marque);
+  color: white;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: 0.5; cursor: default; filter: none; }
+button.secondaire { background: white; color: var(--marque); }
+button.danger { background: white; color: var(--rouge); border-color: var(--rouge); }
+
+input, select {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  background: white;
+  color: var(--texte);
+}
+input:focus, select:focus { outline: 2px solid var(--marque); outline-offset: -1px; }
+td input[type='number'] { width: 6rem; }
+
+/* ---------- Connexion ---------- */
+
+.login {
+  max-width: 360px;
+  margin: 15vh auto 0;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+.login h1 { font-size: 1.3rem; text-align: center; color: var(--marque); }
+
+/* ---------- Menu ---------- */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 2rem;
+  background: white;
+  border-bottom: 1px solid var(--bordure);
+}
+.marque { color: var(--marque); font-size: 1.2rem; }
+nav { display: flex; gap: 0.25rem; flex: 1; }
+nav a {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  color: var(--gris);
+  text-decoration: none;
+}
+nav a:hover { background: var(--marque-clair); }
+nav a.active { background: var(--marque-clair); color: var(--marque); font-weight: 600; }
+.utilisateur { color: var(--gris); }
+
+main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+/* ---------- Tableau de bord ---------- */
+
+.indicateurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+.indicateurs p {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  color: var(--gris);
+}
+.indicateurs strong { display: block; font-size: 2rem; color: var(--texte); }
+
+/* ---------- Tableaux ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  overflow: hidden;
+}
+table.etroit { max-width: 520px; }
+th, td { padding: 0.6rem 0.9rem; text-align: left; border-bottom: 1px solid var(--bordure); }
+th { background: var(--marque-clair); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+tr.rupture td { background: var(--rouge-clair); }
+tr.faible td { background: var(--orange-clair); }
+tr.selection td { background: var(--marque-clair); }
+td.actions { white-space: nowrap; text-align: right; }
+td.actions button + button { margin-left: 0.5rem; }
+
+/* ---------- Formulaires ---------- */
+
+.formulaire {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+}
+.formulaire label { display: flex; flex-direction: column; gap: 0.25rem; color: var(--gris); }
+.formulaire label.large { flex: 1 1 300px; }
+.filtre { display: inline-block; margin-bottom: 1rem; color: var(--gris); }
+
+/* ---------- Messages ---------- */
+
+.erreur, .succes { padding: 0.6rem 0.9rem; border-radius: 6px; }
+.erreur { background: var(--rouge-clair); color: var(--rouge); }
+.succes { background: var(--vert-clair); color: var(--vert); }

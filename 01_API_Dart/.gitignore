@@ -1,0 +1,15 @@
+# Fichiers générés par Dart
+.dart_tool/
+build/
+
+# Base SQLite locale : données réelles et empreintes des mots de passe
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Bibliothèque SQLite éventuellement téléchargée sous Windows
+sqlite3.dll
+
+# Variables d'environnement locales
+.env

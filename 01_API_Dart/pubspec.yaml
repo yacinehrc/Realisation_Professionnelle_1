@@ -1,0 +1,21 @@
+# Identité et version du package
+name: dart_apirest
+description: API REST de Breloque - Textile & Style, avec Dart et SQLite.
+version: 1.0.0
+publish_to: none
+
+# Version minimale du SDK Dart
+environment:
+  sdk: ^3.9.2
+
+# Dépendances nécessaires à l'application
+dependencies:
+  bcrypt: ^1.2.0
+  shelf: ^1.4.2
+  shelf_router: ^1.1.2
+  sqlite3: ^2.4.0
+
+# Outils utilisés pendant le développement
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
